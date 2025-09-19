@@ -1,0 +1,47 @@
+
+      Need to get the tests working...
+
+      package Test;
+
+      import org.junit.Test;
+      import static org.junit.Assert.assertArrayEquals;
+      import org.junit.runners.JUnit4;
+
+      public class TwoSumTest {
+          @Test
+
+          public void sampleTests() {
+              assert (2 <= twoSumBasic.nums.length <= 104);
+          }
+
+      }
+
+
+      //per the example you may not use the nums elements twice
+      // a SET removes duplicates so........may as well sort it too for this problem
+
+      Set<Integer> dedupNums = new SortedSet.copyOf(nums);
+      // this is the smart way to do it...but now you return the WRONG index.
+      // just don't touch it
+      // even though it's very inefficient
+
+
+        //so...as this is a SORTED set...let's dump all the values >= target and save us some iterating
+
+      Iterator<Integer> walkies = new dedupNums.iterator();
+      if (walkies.hasNext())
+      {
+          //dump the values >= target
+        Integer weHave = walkies.next();
+        if (weHave >= target){
+          dedupNums.remove(weHave);
+      }
+      }
+
+      //
+        return twoSumBasic;
+
+
+        //let's trim what's the use of looking in empty areas
+        nums.trimToSize();
+    and as this also changes the list while we need to return an array let's just not
